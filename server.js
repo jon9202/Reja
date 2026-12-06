@@ -1,52 +1,30 @@
-console.log("Web serverni boshlash");
-const express = require("express");
-const app = express();
 const http = require("http");
-const fs = require("fs");
+const mongodb = require("mongodb");
 
-let user;
+let db;
+const connectionString = "mongodb://abatberdimuratov2_db_user:ab92at02ber@ac-w8yqgdl-shard-00-00.j0tltx2.mongodb.net:27017,ac-w8yqgdl-shard-00-01.j0tltx2.mongodb.net:27017,ac-w8yqgdl-shard-00-02.j0tltx2.mongodb.net:27017/?ssl=true&replicaSet=atlas-7kgoxl-shard-0&authSource=admin";    
 
-fs.readFile("database/user.json", "utf8", (err, data) => {
-    if (err) {
-        console.log("ERROR:", err);
-    } else {
-        user = JSON.parse(data);
+mongodb.connect(
+  connectionString,
+  {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+  },
+  (err, client) => {
+    if (err) console.log("ERROR on connection MongoDB:", err.message);
+    else {
+      console.log("Mongodb connection succeed");
+      module.exports = client;
+    //   console.log(client);
+      const app = require("./app")
+      const server = http.createServer(app);
+      let PORT = 3000;
+
+      server.listen(PORT, function () {
+        console.log(
+          `The server is running successfully on port: ${PORT}, http://localhost:${PORT}`
+        );
+      });
     }
-});
-// 1: Kirish code
-app.use(express.static("public"));
-app.use(express.json());
-app.use (express.urlencoded({extended: true}));
-
-// 2: Session
-
-// 3 Views code
-app.set("views", "views");
-
-app.set("view engine", "ejs");
-
-// 4 Routing code
-// app.get("/hello", function (req, res) {
-//     res.end(`<h1>Hello World</h1>`);
-// });
-// app.get("/gift", function (req, res) {
-//     res.end(`<h1>Siz sovgalar sahifasidasiz</h1>`);
-// });
-app.post('/create-item', (req, res) => {
-    console.log(req.body);
-    res.json({ test: "success" });
-});
-
-
-app.get('/author', (req, res) => {
-    res.render("author", {user: user} );
-});
-app.get("/", function (req, res) {
-    res.render("reja");
-});
-
-const server = http.createServer(app);
-let PORT = 3000;
-server.listen(PORT, function () {
-    console.log(`The server is running successfully on port: ${PORT}, http://localhost: ${PORT}`);
-});
+  }
+);
