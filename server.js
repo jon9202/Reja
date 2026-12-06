@@ -2,7 +2,7 @@ const http = require("http");
 const mongodb = require("mongodb");
 
 let db;
-const connectionString = "mongodb://abatberdimuratov2_db_user:ab92at02ber@ac-w8yqgdl-shard-00-00.j0tltx2.mongodb.net:27017,ac-w8yqgdl-shard-00-01.j0tltx2.mongodb.net:27017,ac-w8yqgdl-shard-00-02.j0tltx2.mongodb.net:27017/?ssl=true&replicaSet=atlas-7kgoxl-shard-0&authSource=admin";    
+const connectionString = "mongodb+srv://abatberdimuratov2_db_user:ab92at02ber@cluster0.j0tltx2.mongodb.net/";    
 
 mongodb.connect(
   connectionString,

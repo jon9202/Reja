@@ -35,8 +35,19 @@ app.set("view engine", "ejs");
 // app.get("/gift", function (req, res) {
 //     res.end(`<h1>Siz sovgalar sahifasidasiz</h1>`);
 // });
-app.post('/create-item', (req, res) => {
-    
+app.post("/create-item", (req, res) => {
+    console.log("user entered /create-item");
+    console.log(req.body);
+    const new_reja = req.body.reja;
+
+    db.collection("plans").insertOne({ reja: new_reja }, (err, data) => {
+        if (err) {
+            console.log(err);
+            res.end("something went wrong");
+        } else {
+            res.end("successfully added");
+        }
+    });
 });
 
 
@@ -44,7 +55,17 @@ app.post('/create-item', (req, res) => {
 //     res.render("author", {user: user} );
 // });
 app.get("/", function (req, res) {
-    res.render("reja");
+    console.log("user entered /");
+    db.collection("plans")
+        .find()
+        .toArray((err, data) => {
+            if (err) {
+                console.log(err);
+                res.end("something went wrong");
+            } else {
+                res.render("reja", { items: data });
+            }
+        });
 });
 
 // const server = http.createServer(app);
