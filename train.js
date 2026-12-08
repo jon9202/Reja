@@ -187,14 +187,51 @@
 // console.log(countLetter("e", "engineer"));
 
 
-function countDigits(str) {
-    let count = 0;
-    for (let i = 0; i < str.length; i++) {
-        if(str[i] >= "0" && str[i] <= "9") {
-            count++;
-        }
-    }
-    return count;
-}
+// function countDigits(str) {
+//     let count = 0;
+//     for (let i = 0; i < str.length; i++) {
+//         if(str[i] >= "0" && str[i] <= "9") {
+//             count++;
+//         }
+//     }
+//     return count;
+// }
 
-console.log(countDigits("hello1234world89"));
+// console.log(countDigits("hello1234world89"));
+
+
+
+// function reverseNumber (x) {
+//     let result =
+//     String(x).split("").reverse().join("");
+//     return Number(result);
+// }
+
+// console.log(reverseNumber(32243));
+
+
+// function countNumber (array,number) {
+//     let count = 0;
+//     for (let i = 0; i < array.length; i++ ) {
+//         if (array[i] === number) {
+//             count = count + 1;
+        
+//         }
+        
+//     }
+//     return count;
+// }
+
+// console.log(countNumber([1, 2, 6, 7, 2, 3, 4, 3], 3));
+
+
+function stringParametr(string, word) {
+    let count = 0;
+    for (let i = 0; i < string.length; i++) {
+        if (string[i] === word) {
+        count ++;
+        }
+        return count;
+}
+}
+ console.log(stringParametr("abcabcabc", "abc"));
