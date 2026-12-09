@@ -225,13 +225,17 @@
 // console.log(countNumber([1, 2, 6, 7, 2, 3, 4, 3], 3));
 
 
-function stringParametr(string, word) {
-    let count = 0;
-    for (let i = 0; i < string.length; i++) {
-        if (string[i] === word) {
-        count ++;
-        }
-        return count;
+function checkContent(str1, str2) {
+    if (str1.length !== str2.length) {
+        return false;
+    }
+
+    let arr1 = str1.split("").sort().join("");
+    let arr2 = str2.split("").sort().join("");
+
+    return arr1 === arr2;
 }
-}
- console.log(stringParametr("abcabcabc", "abc"));
+
+console.log(checkContent("mitgroup", "gmtiprou")); // true
+console.log(checkContent("hello", "world"));       // false
+console.log(checkContent("listen", "silent"));     // true
