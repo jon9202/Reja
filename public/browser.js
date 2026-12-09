@@ -35,6 +35,7 @@ document.getElementById("create-form").addEventListener("submit", function (e) {
 });
 
 
+
 document.addEventListener("click", function (e) {
     // delete oper
     console.log(e.target);
@@ -45,11 +46,12 @@ document.addEventListener("click", function (e) {
                 .post("/delete-item", {
                     id: e.target.getAttribute("data-id")
                 })
-                .then((respose) => {
-                    console.log(respose, data);
+                .then((response) => {
+                    console.log(response.data);
                     e.target.parentElement.parentElement.remove();
                 })
                 .catch((err) => {
+                    console.log(err);
                     console.log("Iltimos qaytadan harakat qiling!");
                 });
         }
