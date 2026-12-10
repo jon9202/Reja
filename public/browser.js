@@ -6,12 +6,12 @@ function itemTemplate(item) {
     <span class="item-text">${item.reja}</span>
     <div>
         <button
-            data-id="${item._id}"
+            data_id="${item._id}"
             class="edit-me btn btn-secondary btn-sm mr-1">
             O'zgartirish
         </button>
         <button
-            data-id="${item._id}"
+            data_id="${item._id}"
             class="delete-me btn btn-danger btn-sm">
             O'chirish
         </button>
@@ -23,17 +23,16 @@ let createField = document.getElementById("create-field");
 document.getElementById("create-form").addEventListener("submit", function (e) {
     e.preventDefault();
     axios
-    .post("/create-item", { reja: createField.value })
-    .then(data => {
-        document.getElementById("item-list").insertAdjacentHTML("beforeend", itemTemplate(response, data));
+    .post("/create-item", { reja: createField.value }).then((response) => {
+        document.getElementById("item-list").insertAdjacentHTML("beforeend", itemTemplate(response.data));
         createField.value = "";
         createField.focus();
     })
-    .catch(err => {
+    .catch((err) => {
          console.log("Iltimos qaytadan harakat qiling!");
     });
 });
-
+ 
 
 
 document.addEventListener("click", function (e) {
@@ -44,7 +43,7 @@ document.addEventListener("click", function (e) {
         if (confirm("Aniq o'chirmoqchimisiz?")) {
             axios
                 .post("/delete-item", {
-                    id: e.target.getAttribute("data-id")
+                    id: e.target.getAttribute("data_id")
                 })
                 .then((response) => {
                     console.log(response.data);
