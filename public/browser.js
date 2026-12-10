@@ -1,3 +1,5 @@
+// const { response } = require("express");
+
 console.log("Frontend JS ishga tushdi");
 
 function itemTemplate(item) {
@@ -37,7 +39,7 @@ document.getElementById("create-form").addEventListener("submit", function (e) {
 
 document.addEventListener("click", function (e) {
     // delete oper
-    console.log(e.target);
+    // console.log(e.target);
 
     if (e.target.classList.contains("delete-me")) {
         if (confirm("Aniq o'chirmoqchimisiz?")) {
@@ -57,6 +59,31 @@ document.addEventListener("click", function (e) {
     }
 
     if (e.target.classList.contains("edit-me")) {
-        alert("siz edit tugmasini bosdingiz");
+        // alert("siz edit tugmasini bosdingiz");
+        let userInput =  prompt(
+            "O'zgarish kiriting", 
+            e.target.parentElement.parentElement.querySelector(".item-text").innerHTML);
+        if (userInput) {
+            axios.post("/edit-item", {id: e.target.getAttribute("data_id"), 
+                new_input: userInput,
+            }).then ((response) => {
+                console.log(response.data);
+                e.target.parentElement.parentElement.querySelector(".item-text").innerHTML = userInput;
+            })
+              .catch((err) => {
+                console.log("Iltimos qaytadan harakat qiling!");
+
+            });
+        } 
     }
+});
+
+
+
+
+document.getElementById("clean-all").addEventListener("click", function () {
+    axios.post("/delete-all", { delete_all: true }).then((response) => {
+        alert(response.data.state);
+        document.location.reload();
+    });
 });
