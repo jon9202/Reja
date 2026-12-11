@@ -1,3 +1,42 @@
+class Shop {
+    constructor(futbolka, koylak, shim) {
+        this.futbolka = futbolka;
+        this.koylak = koylak;
+        this.shim = shim;
+    }
+
+    qoldiq() {
+        console.log(`Hozir ${new Date().toLocaleTimeString()} da 
+        ${this.futbolka}ta futbolka, ${this.koylak}ta koylak va 
+        ${this.shim}ta shim mavjud!`);
+    }
+
+    sotish(mahsulot, soni) {
+        this[mahsulot] -= soni;
+
+        console.log(`${soni}ta ${mahsulot} sotildi.`);
+        console.log(`Vaqt: ${new Date().toLocaleTimeString()}`);
+    }
+
+    qabul(mahsulot, soni) {
+        this[mahsulot] += soni;
+
+        console.log(`${soni}ta ${mahsulot} qabul qilindi.`);
+        console.log(`Vaqt: ${new Date().toLocaleTimeString()}`);
+    }
+}
+
+const shop = new Shop(24, 25, 22);
+
+shop.qoldiq();
+
+shop.sotish("futbolka", 20 );
+
+shop.qabul("shim", 34);
+
+shop.qoldiq();
+
+
 // console.log("Jack Ma maslahatlari");
 
 // const list = [
@@ -225,17 +264,17 @@
 // console.log(countNumber([1, 2, 6, 7, 2, 3, 4, 3], 3));
 
 
-function checkContent(str1, str2) {
-    if (str1.length !== str2.length) {
-        return false;
-    }
+// function checkContent(str1, str2) {
+//     if (str1.length !== str2.length) {
+//         return false;
+//     }
 
-    let arr1 = str1.split("").sort().join("");
-    let arr2 = str2.split("").sort().join("");
+//     let arr1 = str1.split("").sort().join("");
+//     let arr2 = str2.split("").sort().join("");
 
-    return arr1 === arr2;
-}
+//     return arr1 === arr2;
+// }
 
-console.log(checkContent("mitgroup", "gmtiprou")); // true
-console.log(checkContent("hello", "world"));       // false
-console.log(checkContent("listen", "silent"));     // true
+// console.log(checkContent("mitgroup", "gmtiprou")); // true
+// console.log(checkContent("hello", "world"));       // false
+// console.log(checkContent("listen", "silent"));     // true
