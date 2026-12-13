@@ -1,40 +1,128 @@
-class Shop {
-    constructor(futbolka, koylak, shim) {
-        this.futbolka = futbolka;
-        this.koylak = koylak;
-        this.shim = shim;
-    }
+function teskariQilish (string) {
+            return string.split("").reverse().join("");
+        }
 
-    qoldiq() {
-        console.log(`Hozir ${new Date().toLocaleTimeString()} da 
-        ${this.futbolka}ta futbolka, ${this.koylak}ta koylak va 
-        ${this.shim}ta shim mavjud!`);
-    }
+        console.log(teskariQilish("Python"));
 
-    sotish(mahsulot, soni) {
-        this[mahsulot] -= soni;
 
-        console.log(`${soni}ta ${mahsulot} sotildi.`);
-        console.log(`Vaqt: ${new Date().toLocaleTimeString()}`);
-    }
 
-    qabul(mahsulot, soni) {
-        this[mahsulot] += soni;
 
-        console.log(`${soni}ta ${mahsulot} qabul qilindi.`);
-        console.log(`Vaqt: ${new Date().toLocaleTimeString()}`);
-    }
-}
+// class Ticket {
+//     #price;
+//     #ticketID;
+//     constructor ( passengerName, departureCity, destinationCity, price, ticketID) {
+//         this.passengerName = passengerName;
+//         this.departureCity = departureCity;
+//         this.destinationCity = destinationCity;
+//         this.#price = price;
+//         this.#ticketID = ticketID
+//     }
 
-const shop = new Shop(24, 25, 22);
+//     showTicket() {
+//         console.log(`This flight departures from ${this.departureCity} to ${this.destinationCity}, 
+//         Your ticket ID: ${this.#ticketID} and price: $${this.#price}`);
 
-shop.qoldiq();
+//     }
 
-shop.sotish("futbolka", 20 );
+//     changeDestination (newCity) {
+//         const oldDestination = this.destinationCity;
+//         if (newCity !== this.destinationCity ) {
+//             this.destinationCity = newCity;
+//             console.log (`Destination changes from ${oldDestination} to ${newCity}, now new flight from ${this.departureCity} to ${this.destinationCity}`);
+//         } else {
+//             console.log(`You entered the same destination. Try to write a different destination`);
+//         }
+//     }
+//      applyDiscount (percent) {
+//         this.#price -= this.#price*percent/100
+//         // const finalPrice  = this.#price - discount;
+//         // return finalPrice;
+//     // if (percent > 0 && percent <= 100) {
+//     //     this.#price -= this.#price * percent/100;
+//     //     console.log(`${percent}% discount applied!`);
+//     // }else {console.log("Invalid discount");
+//     // }
+//     }
+    
+//     showFinalPrice () {
+//          const discount = (this.#price * percent)/100;
+//           const finalPrice  = this.#price - discount;
+//         return finalPrice;
 
-shop.qabul("shim", 34);
 
-shop.qoldiq();
+
+
+        function teskariQilish (string) {
+            return string.split("").reverse().join("");
+        }
+
+        console.log(teskariQilish("Python"));
+        
+        // const finalPrice  = this.#price - discount;
+        // return finalPrice;
+    //     console.log("Final price:", this.#price);
+    // //     const discount = (this.#price * percent)/100;
+    // //     finalPrice  = this.#price - discount;
+    // //    console.log(`Passenger: ${this.passengerName}, your current ticket price this.finalPrice`)
+//     }
+       
+// //       console.log(` Passenger: ${this.passengerName}, original ticket price ${this.#price}, final price ticket`, finalPrice);
+
+// //     }
+// }
+
+// const johnTicket = new Ticket ("John", "Nukus", "Namangan", 20, 134525262);
+// johnTicket.showTicket();
+// johnTicket.changeDestination("Andijon");
+// johnTicket.applyDiscount(15);
+// johnTicket.showFinalPrice();
+
+// console.log(johnTicket.applyDiscount(15));
+
+
+
+// class Shop {
+//     constructor(futbolka, koylak, shim) {
+//         this.futbolka = futbolka;
+//         this.koylak = koylak;
+//         this.shim = shim;
+//     }
+
+//     qoldiq() {
+//         console.log(`Hozir ${new Date().toLocaleTimeString()} da 
+//         ${this.futbolka}ta futbolka, ${this.koylak}ta koylak va 
+//         ${this.shim}ta shim mavjud!`);
+//     }
+
+//     sotish(mahsulot, soni) {
+//         this[mahsulot] -= soni;
+
+//         console.log(`${soni}ta ${mahsulot} sotildi.`);
+//         console.log(`Vaqt: ${new Date().toLocaleTimeString()}`);
+//     }
+
+//     qabul(mahsulot, soni) {
+//         this[mahsulot] += soni;
+
+//         console.log(`${soni}ta ${mahsulot} qabul qilindi.`);
+//         console.log(`Vaqt: ${new Date().toLocaleTimeString()}`);
+//     }
+// }
+
+// const shop = new Shop(24, 25, 22);
+
+// shop.qoldiq();
+
+// shop.sotish("futbolka", 20 );
+
+// shop.qabul("shim", 34);
+
+// shop.qoldiq();
+
+
+
+
+
 
 
 // console.log("Jack Ma maslahatlari");
