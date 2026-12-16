@@ -1,8 +1,25 @@
-function teskariQilish (string) {
-            return string.split("").reverse().join("");
-        }
+function findDoublers(word) {
+  for (let i = 0; i < word.length; i++) {
+    for (let k = i + 1; k < word.length; k++) {
+      if (word[i] === word[k]) {
+        return true;
+      }
+    }
+  }
 
-        console.log(teskariQilish("Python"));
+  return false;
+}
+
+console.log(findDoublers("address"));  // true
+console.log(findDoublers("string")); // false
+
+
+
+// function teskariQilish (string) {
+//             return string.split("").reverse().join("");
+//         }
+
+//         console.log(teskariQilish("Python"));
 
 
 
@@ -52,11 +69,11 @@ function teskariQilish (string) {
 
 
 
-        function teskariQilish (string) {
-            return string.split("").reverse().join("");
-        }
+        // function teskariQilish (string) {
+        //     return string.split("").reverse().join("");
+        // }
 
-        console.log(teskariQilish("Python"));
+        // console.log(teskariQilish("Python"));
         
         // const finalPrice  = this.#price - discount;
         // return finalPrice;
