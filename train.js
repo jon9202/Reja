@@ -1,18 +1,82 @@
-function findDoublers(word) {
-  for (let i = 0; i < word.length; i++) {
-    for (let k = i + 1; k < word.length; k++) {
-      if (word[i] === word[k]) {
-        return true;
-      }
-    }
-  }
-
-  return false;
+function reverseSentence(str) {
+    return str
+        .split(" ")
+        .map(word => word.split("").reverse().join(""))
+        .join(" ");
 }
 
-console.log(findDoublers("address"));  // true
-console.log(findDoublers("string")); // false
+console.log(reverseSentence("we are learning typescript"));
 
+
+// function countVowels(str) {
+//   let count = 0;
+
+//   for (const letter of str.toLowerCase()) {
+//     if ("qwerty".includes(letter)) {
+//       count++;
+//     }
+//   }
+
+//   return count;
+// }
+
+// console.log(countVowels("string")); // 1
+// console.log(countVowels("hello"));  // 2
+// console.log(countVowels("Apple"));  // 2
+
+
+
+
+
+// function findDoublers(word) {
+//   for (let i = 0; i < word.length; i++) {
+//     for (let k = i + 1; k < word.length; k++) {
+//       if (word[i] === word[k]) {
+//         return true;
+//       }
+//     }
+//   }
+
+//   return false;
+// }
+
+// console.log(findDoublers("address"));  // true
+// console.log(findDoublers("string")); // false
+
+
+
+// function checkNumber (a) {
+//      return new Promise((resolve, reject) => {
+//   if (a > 10) {
+//     resolve ("Number is valid");
+//   } else {
+//     reject ("Number is too small");
+//   }
+// })
+// }
+
+// checkNumber(5)
+//    .then((result) => {
+//     console.log(result);
+//    })
+//    .catch((error) => {
+//     console.log(error);
+//    })
+
+// async function getUser() {
+//   return new Promise ((resolve, reject) => {
+//     setTimeout(() => {
+//       resolve("User data received");
+//     }, 5000);
+//   });
+// }
+
+// async function showUser() {
+//   const result = await getUser();
+//   console.log(result);
+// }
+
+// showUser();
 
 
 // function teskariQilish (string) {
